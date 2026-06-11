@@ -14,8 +14,9 @@ Cuando el usuario dice **"tarea N"** o **"empezar tarea N"**, Claude debe:
 2. `git checkout -b feature/<slug>` desde `main`
 3. Leer el spec correspondiente en `openspec/changes/simulador-proyeccion-ahorro/specs/<slug>/spec.md`
 4. Implementar todas las subtareas de ese grupo
-5. Commit con mensaje descriptivo
-6. Abrir PR hacia `main`
+5. Correr tests y confirmar que pasan
+
+El usuario hace el commit y el PR. Claude NO hace `git commit` ni `git push`.
 
 Nunca implementar directo en `main`.
 
