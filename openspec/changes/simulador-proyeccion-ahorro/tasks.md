@@ -1,4 +1,8 @@
+# Tasks
+
 ## 1. Infraestructura base
+
+**Rama:** `feature/base-infra` · **Spec:** `specs/base-infra/spec.md`
 
 - [ ] 1.1 Limpiar el scaffold de Vite (borrar App.css, contenido de App.jsx, assets de ejemplo)
 - [ ] 1.2 Crear `.env.example` con `VITE_GOOGLE_CLIENT_ID=`
@@ -7,12 +11,16 @@
 
 ## 2. Google Auth
 
+**Rama:** `feature/google-auth` · **Spec:** `specs/google-auth/spec.md`
+
 - [ ] 2.1 Crear `src/utils/googleAuth.js` con `getAccessToken(clientId)` usando GIS Token Client y scope `spreadsheets.readonly`
 - [ ] 2.2 Crear `src/components/Login.jsx` con botón "Conectar con Google" y manejo de error
 - [ ] 2.3 Manejar token expirado: detectar 401 en fetch y resetear token a null en App
 - [ ] 2.4 Test: verificar que el scope configurado es `spreadsheets.readonly`
 
 ## 3. Sheet Reader
+
+**Rama:** `feature/sheet-reader` · **Spec:** `specs/sheet-reader/spec.md`
 
 - [ ] 3.1 Crear `src/utils/sheetsApi.js` con `findSheet(token)` que busca "Mis Finanzas" en Drive API
 - [ ] 3.2 Implementar `loadGastos(token, sheetId)`, `loadIngresos(token, sheetId)`, `loadAhorros(token, sheetId)`
@@ -21,6 +29,8 @@
 - [ ] 3.5 Test unitario: `loadAhorros` retorna array vacío si la hoja no tiene datos
 
 ## 4. Savings Projection
+
+**Rama:** `feature/savings-projection` · **Spec:** `specs/savings-projection/spec.md`
 
 - [ ] 4.1 Crear `src/utils/projection.js` con `calcAhorroNetoPorMes(ahorros)` que agrupa por YYYY-MM
 - [ ] 4.2 Implementar `calcPromedioMensual(ahorrosPorMes, nMeses = 6)`
@@ -33,6 +43,8 @@
 
 ## 5. Scenario Simulator
 
+**Rama:** `feature/scenario-simulator` · **Spec:** `specs/scenario-simulator/spec.md`
+
 - [ ] 5.1 Crear `src/utils/scenarios.js` con `calcAhorroConSlider(promedioIngreso, pctExtra)` que suma el ahorro adicional
 - [ ] 5.2 Implementar `calcAhorroConRecorte(gastosPorCategoria, categoria, pct)` que calcula el ahorro de recortar
 - [ ] 5.3 Crear `src/components/ScenarioControls.jsx` con slider de % extra y selector de categoría + % de recorte
@@ -40,6 +52,8 @@
 - [ ] 5.5 Test: `calcAhorroConRecorte` con categoría sin gastos retorna 0
 
 ## 6. Projection Chart
+
+**Rama:** `feature/projection-chart` · **Spec:** `specs/projection-chart/spec.md`
 
 - [ ] 6.1 Crear `src/components/ProjectionChart.jsx` con `<ResponsiveContainer width="100%">` y `<LineChart>`
 - [ ] 6.2 Agregar dos líneas: base (gris) y escenario (verde emeralda)
@@ -50,6 +64,8 @@
 
 ## 7. Meta Form y App principal
 
+**Rama:** `feature/meta-form-app` · **Spec:** `specs/meta-form-app/spec.md`
+
 - [ ] 7.1 Crear `src/components/MetaForm.jsx` con inputs: nombre del objetivo y monto objetivo
 - [ ] 7.2 Crear `src/components/SummaryCard.jsx` que muestra el resumen comparativo de escenarios
 - [ ] 7.3 Ensamblar `App.jsx`: Login → carga de datos → formulario meta → gráfico + controles
@@ -57,6 +73,8 @@
 - [ ] 7.5 Mostrar mensaje de felicitación si la meta ya está alcanzada
 
 ## 8. Deploy
+
+**Rama:** `feature/deploy` · **Spec:** `specs/deploy/spec.md`
 
 - [ ] 8.1 Crear repo en GitHub y hacer push de main
 - [ ] 8.2 Conectar repo a Vercel y configurar variable de entorno `VITE_GOOGLE_CLIENT_ID`
