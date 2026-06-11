@@ -8,11 +8,14 @@ Cada tarea de OpenSpec se implementa en su propia rama:
 feature/<slug-de-la-tarea>
 ```
 
-Pasos por tarea:
-1. Crear rama desde `main`: `git checkout -b feature/<slug>`
-2. Implementar la tarea
-3. Commit con mensaje descriptivo
-4. Abrir PR hacia `main`
+Cuando el usuario dice **"tarea N"** o **"empezar tarea N"**, Claude debe:
+
+1. Leer `openspec/changes/simulador-proyeccion-ahorro/tasks.md` → obtener slug de rama y path al spec
+2. `git checkout -b feature/<slug>` desde `main`
+3. Leer el spec correspondiente en `openspec/changes/simulador-proyeccion-ahorro/specs/<slug>/spec.md`
+4. Implementar todas las subtareas de ese grupo
+5. Commit con mensaje descriptivo
+6. Abrir PR hacia `main`
 
 Nunca implementar directo en `main`.
 
